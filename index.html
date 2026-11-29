@@ -32,30 +32,18 @@ body{
     transform-origin:center;
 }
 
-.opening-invite,
-.opening-lamp-prompt{
+.opening-invite{
     position:absolute;
+    top:1%;
     left:0;
     z-index:40;
     width:100%;
     text-align:center;
     text-shadow:0 2px 8px rgba(20,18,30,.55);
     pointer-events:none;
-}
-
-.opening-invite{
-    top:5%;
     color:#f3d18a;
     font-family:"Edwardian Script ITC",cursive;
     font-size:38px;
-    font-style:italic;
-}
-
-.opening-lamp-prompt{
-    bottom:5%;
-    color:#f7ecda;
-    font-family:"Palatino Linotype",Georgia,serif;
-    font-size:18px;
     font-style:italic;
 }
 
@@ -64,7 +52,7 @@ body{
 .bg{
     width:100%;
     height:100%;
-    object-fit:cover;
+    object-fit:fill;
 
     filter:
     brightness(.75)
@@ -130,37 +118,29 @@ body{
     opacity:1;
 }
 
-/* CLICKABLE LAMP */
+/* SIDE LAMP FLAMES */
 
-.lamp-hitbox{
+.side-lamp-flames{
     position:absolute;
-
-    left:50%;
-    top:52%;
-
-    width:150px;
-    height:260px;
-
-    transform:translateX(-50%);
-
-    cursor:pointer;
-    z-index:50;
+    top:65.9%;
+    display:flex;
+    justify-content:space-between;
+    z-index:30;
+    pointer-events:none;
 }
 
-/* FLAMES */
+.side-lamp-flames.outer-left{left:4.2%;width:7.1%}
+.side-lamp-flames.inner-left{left:14.2%;width:5%}
+.side-lamp-flames.inner-right{left:81.4%;width:5%}
+.side-lamp-flames.outer-right{left:89%;width:7.1%}
 
 .flame{
-    position:absolute;
-
-    width:16px;
-    height:32px;
+    width:3px;
+    height:10px;
 
     opacity:0;
-
-    transform:rotate(var(--tilt)) scale(0);
-
     transform-origin:50% 100%;
-    clip-path:path("M 8 0 C 10 6, 16 13, 16 21 C 16 28, 12.5 32, 8 32 C 3.5 32, 0 28, 0 21 C 0 13, 6 6, 8 0 Z");
+    border-radius:50% 50% 45% 45%;
 
     background:
     radial-gradient(ellipse at 50% 78%,
@@ -173,20 +153,6 @@ body{
     filter:
     blur(.5px)
     drop-shadow(0 0 8px #ffcc00);
-
-    z-index:30;
-}
-
-.flame::after{
-    content:"";
-    position:absolute;
-    left:5px;
-    bottom:2px;
-    width:6px;
-    height:15px;
-    border-radius:50%;
-    background:linear-gradient(to top, rgba(255,255,230,.95), rgba(255,248,190,.7), transparent);
-    filter:blur(1px);
 }
 
 .scene.lit .flame{
@@ -194,120 +160,18 @@ body{
     animation:flicker .2s infinite;
 }
 
-/* DIYA POSITIONS */
-
-.f1{
-    left:147px;
-    top:306px;
-    --tilt:-10deg;
-}
-
-.f2{
-    left:174px;
-    top:300px;
-    --tilt:-5deg;
-}
-
-.f3{
-    left:205px;
-    top:296px;
-    --tilt:0deg;
-}
-
-.f4{
-    left:246px;
-    top:300px;
-    --tilt:5deg;
-}
-
-.f5{
-    left:272px;
-    top:306px;
-    --tilt:10deg;
-}
-
 @keyframes flicker{
 
     0%{
-        transform:rotate(calc(var(--tilt) - 2deg)) scale(.96, 1);
+        transform:rotate(-2deg) scale(.96, 1);
     }
 
     50%{
-        transform:rotate(calc(var(--tilt) + 2deg)) scale(1.04, 1.08);
+        transform:rotate(2deg) scale(1.04, 1.08);
     }
 
     100%{
-        transform:rotate(calc(var(--tilt) - 1deg)) scale(.98, .96);
-    }
-}
-
-/* CENTER GLOW */
-
-.lamp-glow{
-    position:absolute;
-
-    left:50%;
-    top:320px;
-
-    transform:translateX(-50%);
-
-    width:180px;
-    height:180px;
-
-    border-radius:50%;
-
-    background:
-    radial-gradient(
-        circle,
-        rgba(255,215,80,.8),
-        rgba(255,215,80,.25),
-        transparent
-    );
-
-    filter:blur(40px);
-
-    opacity:0;
-
-    transition:2s;
-}
-
-.scene.lit .lamp-glow{
-    opacity:1;
-}
-
-/* PARTICLES */
-
-.particle{
-
-    position:absolute;
-
-    width:4px;
-    height:4px;
-
-    border-radius:50%;
-    background:#ffd54f;
-
-    opacity:0;
-}
-
-.scene.lit .particle{
-    animation:floatUp 4s linear infinite;
-}
-
-@keyframes floatUp{
-
-    0%{
-        opacity:0;
-        transform:translateY(0);
-    }
-
-    20%{
-        opacity:1;
-    }
-
-    100%{
-        opacity:0;
-        transform:translateY(-250px);
+        transform:rotate(-1deg) scale(.98, .96);
     }
 }
 
@@ -362,7 +226,7 @@ body{
     transition:opacity 1.2s ease, transform 1.2s ease, visibility 1.2s;
 }
 
-.scene.show-invitation > :not(.wedding-page):not(.date-page){
+.scene.show-invitation > :not(.wedding-page):not(.date-page):not(.pause-control){
     opacity:0;
     pointer-events:none;
     transition:opacity 1s ease;
@@ -423,12 +287,7 @@ body{
     font-weight:400;
     line-height:1.14;
     text-align:center;
-}
-
-.wedding-ampersand{
-    display:block;
-    margin:3px 0;
-    font-size:25px;
+    white-space:nowrap;
 }
 
 .scroll-prompt{
@@ -521,7 +380,7 @@ body{
 .date-instructions{
     position:relative;
     width:100%;
-    margin-top:5px;
+    margin-top:15px;
     font-size:18px;
     font-style:italic;
     text-align:center;
@@ -603,8 +462,8 @@ body{
     display:none;
     position:relative;
     width:88%;
-    height:590px;
-    min-height:590px;
+    height:558px;
+    min-height:558px;
     margin:0 auto 28px;
     scroll-margin-top:40px;
     padding:92px 20px 32px;
@@ -612,7 +471,7 @@ body{
     color:#765a31;
     text-align:center;
     background:#b99345;
-    clip-path:path("M 189 2 C 195 14 198 22 198 34 C 218 35 230 51 230 70 C 250 72 265 87 268 108 C 289 110 304 126 307 148 C 330 151 346 169 348 191 C 366 195 378 211 378 232 L 378 590 L 0 590 L 0 232 C 0 211 12 195 30 191 C 32 169 48 151 71 148 C 74 126 89 110 110 108 C 113 87 128 72 148 70 C 148 51 160 35 180 34 C 180 22 183 14 189 2 Z");
+    clip-path:path("M 189 2 C 195 14 198 22 198 34 C 218 35 230 51 230 70 C 250 72 265 87 268 108 C 289 110 304 126 307 148 C 330 151 346 169 348 191 C 366 195 378 211 378 232 L 378 558 L 0 558 L 0 232 C 0 211 12 195 30 191 C 32 169 48 151 71 148 C 74 126 89 110 110 108 C 113 87 128 72 148 70 C 148 51 160 35 180 34 C 180 22 183 14 189 2 Z");
 }
 
 .date-page.all-dates-revealed .invitation-continuation{
@@ -631,7 +490,7 @@ body{
     inset:0;
     z-index:0;
     background:linear-gradient(180deg,#faf5e9,#f2e9d7);
-    clip-path:path("M 189 2 C 195 14 198 22 198 34 C 218 35 230 51 230 70 C 250 72 265 87 268 108 C 289 110 304 126 307 148 C 330 151 346 169 348 191 C 366 195 378 211 378 232 L 378 590 L 0 590 L 0 232 C 0 211 12 195 30 191 C 32 169 48 151 71 148 C 74 126 89 110 110 108 C 113 87 128 72 148 70 C 148 51 160 35 180 34 C 180 22 183 14 189 2 Z");
+    clip-path:path("M 189 2 C 195 14 198 22 198 34 C 218 35 230 51 230 70 C 250 72 265 87 268 108 C 289 110 304 126 307 148 C 330 151 346 169 348 191 C 366 195 378 211 378 232 L 378 558 L 0 558 L 0 232 C 0 211 12 195 30 191 C 32 169 48 151 71 148 C 74 126 89 110 110 108 C 113 87 128 72 148 70 C 148 51 160 35 180 34 C 180 22 183 14 189 2 Z");
     transform:scale(.985);
     filter:drop-shadow(0 0 1px rgba(185,147,69,.8));
     pointer-events:none;
@@ -643,7 +502,7 @@ body{
 .invitation-ornament,
 .invitation-copy,
 .invitation-names,
-.invitation-date{
+.invitation-parents{
     position:relative;
     z-index:1;
 }
@@ -651,9 +510,9 @@ body{
 .invitation-seal{
     display:grid;
     place-items:center;
-    width:96px;
-    height:96px;
-    margin:0 auto 16px;
+    width:80px;
+    height:80px;
+    margin:0 auto 8px;
     padding:3px;
     overflow:hidden;
     border:2px solid #c6a85b;
@@ -679,26 +538,26 @@ body{
     position:relative;
     display:block;
     width:min(224px,70%);
-    height:40px;
-    margin:10px auto 0;
+    height:32px;
+    margin:6px auto 0;
     object-fit:cover;
     object-position:center 48%;
 }
 
 .invitation-copy{
-    margin:0 auto 16px;
+    margin:18px auto 8px;
     color:#786c5d;
     font-size:15px;
     font-style:italic;
-    line-height:1.6;
+    line-height:1.4;
     white-space:pre-line;
 }
 
 .invitation-names{
-    margin:8px 0;
+    margin:4px 0;
     color:#806437;
     font-family:"Edwardian Script ITC",cursive;
-    font-size:36px;
+    font-size:30px;
     font-style:italic;
     font-weight:400;
     line-height:1.05;
@@ -707,24 +566,24 @@ body{
 .invitation-with{
     position:relative;
     z-index:1;
-    margin:0;
+    margin:3px 0;
     color:#806437;
     font-family:"Edwardian Script ITC",cursive;
-    font-size:27px;
+    font-size:22px;
     font-style:italic;
 }
 
-.invitation-date{
-    margin-top:20px;
-    color:#382f28;
-    font-family:"Palatino Linotype",Georgia,serif;
-    font-size:16px;
+.invitation-parents{
+    margin:0 auto;
+    max-width:285px;
+    font-size:14px;
+    line-height:1.35;
 }
 
 .celebrations{
     display:none;
     width:100%;
-    padding:36px 22px 48px;
+    padding:36px 22px 0;
     color:#4b3526;
 }
 
@@ -778,6 +637,10 @@ body{
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     align-items:center;
     gap:0 14px;
+}
+
+.celebration-event:nth-child(2){
+    margin-top:20px;
 }
 
 .celebration-event::after{
@@ -839,6 +702,12 @@ body{
     line-height:1;
 }
 
+.celebration-onwards{
+    display:block;
+    margin-top:4px;
+    font:12px "Palatino Linotype",Georgia,serif;
+}
+
 .celebration-event:nth-child(even) .celebration-time{
     color:#587345;
 }
@@ -856,6 +725,9 @@ body{
 }
 
 .date-page.hindi-mode .celebration-hindi{display:none}
+.date-page.hindi-mode .celebration-time{
+    font:16px/1.3 "Palatino Linotype",Georgia,serif;
+}
 
 .celebration-note{
     margin-top:8px;
@@ -866,7 +738,7 @@ body{
 }
 
 .celebration-extras{
-    padding:48px 6px 36px;
+    padding:48px 6px 0;
     text-align:center;
 }
 
@@ -893,6 +765,7 @@ body{
 
 .countdown-grid{
     display:grid;
+    margin-top:16px;
     grid-template-columns:repeat(4,minmax(0,1fr));
     align-items:start;
 }
@@ -1045,10 +918,26 @@ body{
     font-size:16px;
 }
 
-.rsvp-name-field,
-.rsvp-date-field{
+.rsvp-name-field{
     display:grid;
     grid-template-columns:118px minmax(0,1fr);
+}
+
+.rsvp-date-field{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:6px;
+    padding:14px 0;
+}
+
+.rsvp-date-field select.rsvp-input{
+    cursor:pointer;
+    font:16px "Palatino Linotype",Georgia,serif;
+}
+
+.rsvp-date-field select.rsvp-input option{
+    font:16px "Palatino Linotype",Georgia,serif;
+    color:#382f28;
 }
 
 .rsvp-name-field label{
@@ -1134,7 +1023,7 @@ body{
 }
 
 .invitation-closing{
-    padding:38px 22px 30px;
+    padding:38px 22px 0;
     border-top:1px solid rgba(185,147,69,.3);
     text-align:center;
 }
@@ -1169,7 +1058,7 @@ body{
 .closing-couple-seal{
     width:142px;
     height:142px;
-    margin:0 auto 12px;
+    margin:22px auto 12px;
     padding:4px;
     overflow:hidden;
     border:2px solid #34405b;
@@ -1182,8 +1071,8 @@ body{
     width:100%;
     height:100%;
     border-radius:50%;
-    object-fit:cover;
-    object-position:center 0%;
+    object-fit:contain;
+    object-position:center center;
 }
 
 .closing-names{
@@ -1233,10 +1122,16 @@ body{
 }
 
 .pause-control{
+    z-index:85;
     bottom:12%;
     width:48px;
     height:48px;
     font-size:16px;
+}
+
+.scene.show-date .pause-control{
+    visibility:hidden;
+    pointer-events:none;
 }
 
 @media (max-width:360px){
@@ -1257,7 +1152,7 @@ body{
     .dress-code-event{gap:4px 7px}
     .dress-code-swatch{width:24px;height:24px;flex-basis:24px}
     .rsvp-section{padding-right:0;padding-left:0}
-    .rsvp-name-field,.rsvp-date-field{grid-template-columns:104px minmax(0,1fr)}
+    .rsvp-name-field{grid-template-columns:104px minmax(0,1fr)}
     .rsvp-stepper{gap:5px}
     .rsvp-stepper button{width:38px;height:38px;flex-basis:38px}
     .rsvp-field label{font-size:14px}
@@ -1271,44 +1166,27 @@ body{
 
 <div class="scene" id="scene">
 
-    <img src="temple.png" class="bg">
+    <img src="temple-1.png" class="bg">
     <p class="opening-invite" data-i18n="openingInvite">You're invited</p>
-    <p class="opening-lamp-prompt" data-i18n="openingLampPrompt">Tap the lamp to light it</p>
 
     <div class="temple-light"></div>
     <div class="floor-light"></div>
-    <div class="lamp-glow"></div>
 
-    <!-- FLAMES -->
-
-    <div class="flame f1"></div>
-    <div class="flame f2"></div>
-    <div class="flame f3"></div>
-    <div class="flame f4"></div>
-    <div class="flame f5"></div>
-
-    <!-- PARTICLES -->
-
-    <div class="particle" style="left:205px;top:320px;"></div>
-    <div class="particle" style="left:225px;top:330px;animation-delay:.5s;"></div>
-    <div class="particle" style="left:190px;top:340px;animation-delay:1s;"></div>
-    <div class="particle" style="left:240px;top:350px;animation-delay:1.5s;"></div>
-    <div class="particle" style="left:220px;top:345px;animation-delay:2s;"></div>
-
-    <!-- HIT AREA -->
-
-    <div class="lamp-hitbox" id="lamp"></div>
+    <div class="side-lamp-flames outer-left" aria-hidden="true"><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span></div>
+    <div class="side-lamp-flames inner-left" aria-hidden="true"><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span></div>
+    <div class="side-lamp-flames inner-right" aria-hidden="true"><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span></div>
+    <div class="side-lamp-flames outer-right" aria-hidden="true"><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span></div>
+    <button class="page-control pause-control" id="pauseControl" type="button" aria-label="Play music">▶</button>
 
     <section class="wedding-page" id="weddingPage" aria-label="Wedding invitation" aria-hidden="true" data-i18n-aria="weddingInvitation">
-        <img class="wedding-photo" src="wedding-page.png" alt="A couple standing together at a temple pond at sunset" data-i18n-alt="weddingPhotoAlt">
-        <audio id="backgroundMusic" src="wedding-music.mp3" preload="auto" loop></audio>
+        <img class="wedding-photo" src="wedding-page-1.png" alt="A couple standing together at a temple pond at sunset" data-i18n-alt="weddingPhotoAlt">
+        <audio id="backgroundMusic" src="wedding-music-1.mp4" preload="auto" loop></audio>
         <header class="wedding-heading">
             <p class="wedding-lead" id="weddingLead" data-i18n="weddingLead">Welcome to the wedding of</p>
-            <h1 class="wedding-names">Nikita Prasad <span class="wedding-ampersand">&amp;</span> Onkar Chafekar</h1>
+            <h1 class="wedding-names">Nikita &amp; Onkar</h1>
         </header>
         <p class="scroll-prompt" id="scrollPrompt" data-i18n="scrollPrompt">Scroll down</p>
         <button class="page-control language-control" id="languageControl" type="button" aria-label="Switch to Hindi">हि</button>
-        <button class="page-control pause-control" id="pauseControl" type="button" aria-label="Pause music">Ⅱ</button>
     </section>
 
     <section class="date-page" id="datePage" aria-label="Wedding date" aria-hidden="true" data-i18n-aria="datePageLabel">
@@ -1336,65 +1214,74 @@ body{
             <div class="invitation-seal"><img src="ganesha.png" alt="Ganesha" data-i18n-alt="ganeshaAlt"></div>
             <p class="invitation-prayer">॥ श्री गणेशाय नमः ॥</p>
             <img class="invitation-ornament" src="ornament.png" alt="">
-            <p class="invitation-copy" data-i18n="invitationCopy">Together with our families,<br>we invite you to our wedding</p>
-            <p class="invitation-names">Nikita Prasad</p>
-            <p class="invitation-with" data-i18n="with">with</p>
-            <p class="invitation-names">Onkar Chafekar</p>
-            <p class="invitation-date" data-i18n="invitationDate">Sunday, 21 February 2027</p>
+            <p class="invitation-copy" data-i18n="invitationCopy">We graciously invite you to honour us with your presence and blessings in the auspicious occasion of the wedding ceremony of</p>
+            <p class="invitation-names" data-i18n="brideName">Nikita</p>
+            <p class="invitation-parents" data-i18n="brideParents">(D/o Smt. Manju Prasad &amp; Shree Narendra Prasad)</p>
+            <p class="invitation-with" data-i18n="invitationTo">to</p>
+            <p class="invitation-names" data-i18n="groomName">Onkar</p>
+            <p class="invitation-parents" data-i18n="groomParents">(S/o Smt. Rima Chafekar and Shree Rajendra Chafekar)</p>
         </section>
         <section class="celebrations" aria-label="Wedding celebrations" aria-hidden="true" data-i18n-aria="celebrationsLabel">
             <h2 class="celebrations-heading" data-i18n="celebrationsHeading">The Celebrations</h2>
             <img class="celebrations-ornament" src="ornament.png" alt="">
             <ol class="celebration-list">
                 <li class="celebration-event">
-                    <div class="celebration-art"><img src="Haldi.png" alt="Haldi ceremony flowers and turmeric" data-i18n-alt="haldiAlt"></div>
-                    <div class="celebration-details">
-                        <p class="celebration-date" data-i18n="haldiDate">FRI, 19 FEB</p>
-                        <p class="celebration-time">10:30 am</p>
-                        <h3 data-i18n="haldiName">Haldi</h3>
-                        <p class="celebration-hindi">हल्दी</p>
-                    </div>
-                </li>
-                <li class="celebration-event">
                     <div class="celebration-art"><img src="Mehendi.png" alt="Mehendi ceremony floral swing" data-i18n-alt="mehendiAlt"></div>
                     <div class="celebration-details">
-                        <p class="celebration-date" data-i18n="mehendiDate">FRI, 19 FEB</p>
-                        <p class="celebration-time">5:00 pm</p>
+                        <p class="celebration-date" data-i18n="mehendiDate">FRIDAY, 19 FEB</p>
+                        <p class="celebration-time"><span data-i18n="mehendiTime">2:00 PM</span><span class="celebration-onwards" data-i18n="onwards">onwards</span></p>
                         <h3 data-i18n="mehendiName">Mehendi</h3>
                         <p class="celebration-hindi">मेहंदी</p>
                     </div>
                 </li>
                 <li class="celebration-event">
+                    <div class="celebration-art"><img src="Haldi.png" alt="Haldi ceremony flowers and turmeric" data-i18n-alt="haldiAlt"></div>
+                    <div class="celebration-details">
+                        <p class="celebration-date" data-i18n="haldiDate">SATURDAY, 20 FEB</p>
+                        <p class="celebration-time"><span data-i18n="haldiTime">12:00 PM</span><span class="celebration-onwards" data-i18n="onwards">onwards</span></p>
+                        <h3 data-i18n="haldiName">Haldi</h3>
+                        <p class="celebration-hindi">हल्दी</p>
+                    </div>
+                </li>
+                <li class="celebration-event">
                     <div class="celebration-art"><img src="Engagement.png" alt="Floral engagement ceremony stage" data-i18n-alt="engagementAlt"></div>
                     <div class="celebration-details">
+                        <p class="celebration-date" data-i18n="weddingDate">SUNDAY, 21 FEB</p>
+                        <p class="celebration-time" data-i18n="engagementTime">9:00 AM</p>
                         <h3 data-i18n="engagementName">Engagement</h3>
+                        <p class="celebration-hindi">सगाई</p>
                     </div>
                 </li>
                 <li class="celebration-event">
                     <div class="celebration-art"><img src="Wedding.png" alt="Traditional wedding mandap" data-i18n-alt="weddingAlt"></div>
                     <div class="celebration-details">
-                        <p class="celebration-date" data-i18n="weddingDate">SUN, 21 FEB</p>
+                        <p class="celebration-date" data-i18n="weddingDate">SUNDAY, 21 FEB</p>
+                        <p class="celebration-time" data-i18n="weddingTime">12:27 PM</p>
                         <h3 data-i18n="weddingName">Wedding</h3>
+                        <p class="celebration-hindi">विवाह</p>
                     </div>
                 </li>
                 <li class="celebration-event">
                     <div class="celebration-art"><img src="Reception.png" alt="Floral reception stage" data-i18n-alt="receptionAlt"></div>
                     <div class="celebration-details">
+                        <p class="celebration-date" data-i18n="weddingDate">SUNDAY, 21 FEB</p>
+                        <p class="celebration-time" data-i18n="receptionTime">2:00 PM</p>
                         <h3 data-i18n="receptionName">Reception</h3>
+                        <p class="celebration-hindi">स्वागत समारोह</p>
                     </div>
                 </li>
             </ol>
             <section class="celebration-extras" aria-label="Countdown and dress code" data-i18n-aria="celebrationExtras">
                 <div class="haldi-countdown">
-                    <h2 class="countdown-title" data-i18n="countdownHeading">The celebration begins</h2>
+                    <h2 class="countdown-title" data-i18n="countdownHeading">Counting down to Mehendi</h2>
                     <img class="countdown-ornament" src="ornament.png" alt="">
-                    <div class="countdown-grid" aria-label="Countdown to the Haldi ceremony" data-i18n-aria="countdownLabel">
+                    <div class="countdown-grid" aria-label="Countdown to the Mehendi ceremony" data-i18n-aria="countdownLabel">
                         <div class="countdown-unit"><span class="countdown-value" id="countdownDays">0</span><span class="countdown-label" data-i18n="days">Days</span></div>
                         <div class="countdown-unit"><span class="countdown-value" id="countdownHours">00</span><span class="countdown-label" data-i18n="hours">Hours</span></div>
                         <div class="countdown-unit"><span class="countdown-value" id="countdownMinutes">00</span><span class="countdown-label" data-i18n="minutes">Minutes</span></div>
                         <div class="countdown-unit"><span class="countdown-value" id="countdownSeconds">00</span><span class="countdown-label" data-i18n="seconds">Seconds</span></div>
                     </div>
-                    <p class="countdown-note" data-i18n="countdownNote">until the Haldi, on Friday, 19 February</p>
+                    <p class="countdown-note" data-i18n="countdownNote">until the Mehendi, on Friday, 19 February at 2:00 PM</p>
                 </div>
                 <div class="dress-code">
                     <h2 class="dress-code-title" data-i18n="dressCodeHeading">Dress code</h2>
@@ -1403,14 +1290,14 @@ body{
                     <img class="guest-dress-image" src="guest_dress_code.png" alt="Wedding guests wearing colorful traditional Indian outfits" data-i18n-alt="guestDressAlt">
                     <ol class="dress-code-list" aria-label="Dress code suggestions by function" data-i18n-aria="dressCodeList">
                         <li class="dress-code-event">
-                            <h3 data-i18n="haldiName">Haldi</h3>
-                            <div class="dress-code-swatches" aria-hidden="true"><span class="dress-code-swatch" style="--swatch-color:#efb522"></span><span class="dress-code-swatch" style="--swatch-color:#f7eed2"></span><span class="dress-code-swatch" style="--swatch-color:#83932f"></span></div>
-                            <p data-i18n="haldiDress">Yellow and white; choose clothes you don't mind staining.</p>
-                        </li>
-                        <li class="dress-code-event">
                             <h3 data-i18n="mehendiName">Mehendi</h3>
                             <div class="dress-code-swatches" aria-hidden="true"><span class="dress-code-swatch" style="--swatch-color:#557b3b"></span><span class="dress-code-swatch" style="--swatch-color:#e39ca0"></span><span class="dress-code-swatch" style="--swatch-color:#f1dfbf"></span></div>
                             <p data-i18n="mehendiDress">Greens and soft pinks.</p>
+                        </li>
+                        <li class="dress-code-event">
+                            <h3 data-i18n="haldiName">Haldi</h3>
+                            <div class="dress-code-swatches" aria-hidden="true"><span class="dress-code-swatch" style="--swatch-color:#efb522"></span><span class="dress-code-swatch" style="--swatch-color:#f7eed2"></span><span class="dress-code-swatch" style="--swatch-color:#b7410e"></span></div>
+                            <p data-i18n="haldiDress">Yellow and white; choose clothes you don't mind staining.</p>
                         </li>
                         <li class="dress-code-event">
                             <h3 data-i18n="engagementName">Engagement</h3>
@@ -1419,18 +1306,18 @@ body{
                         </li>
                         <li class="dress-code-event">
                             <h3 data-i18n="weddingName">Wedding</h3>
-                            <div class="dress-code-swatches" aria-hidden="true"><span class="dress-code-swatch" style="--swatch-color:#a81f40"></span><span class="dress-code-swatch" style="--swatch-color:#e98218"></span><span class="dress-code-swatch" style="--swatch-color:#f3ead4"></span></div>
+                            <div class="dress-code-swatches" aria-hidden="true"><span class="dress-code-swatch" style="--swatch-color:#880808"></span><span class="dress-code-swatch" style="--swatch-color:#e98218"></span><span class="dress-code-swatch" style="--swatch-color:#f3ead4"></span></div>
                             <p data-i18n="weddingDress">Traditional Indian, in any colour you love.</p>
                         </li>
                         <li class="dress-code-event">
                             <h3 data-i18n="receptionName">Reception</h3>
-                            <div class="dress-code-swatches" aria-hidden="true"><span class="dress-code-swatch" style="--swatch-color:#1c2a48"></span><span class="dress-code-swatch" style="--swatch-color:#c2a14c"></span><span class="dress-code-swatch" style="--swatch-color:#f3ead4"></span></div>
-                            <p data-i18n="receptionDress">Evening wear, sherwanis, suits, sarees and gowns.</p>
+                            <div class="dress-code-swatches" aria-hidden="true"><span class="dress-code-swatch" style="--swatch-color:#1c2a48"></span><span class="dress-code-swatch" style="--swatch-color:#a8b0bb"></span><span class="dress-code-swatch" style="--swatch-color:#e6d3a7"></span></div>
+                            <p data-i18n="receptionDress">Formal wear, sherwanis, suits, sarees and gowns.</p>
                         </li>
                     </ol>
                 </div>
                 <section class="rsvp-section" aria-labelledby="rsvpHeading" aria-label="RSVP" data-i18n-aria="rsvpLabel">
-                    <h2 class="rsvp-heading" id="rsvpHeading" data-i18n="rsvpHeading">Will you join us?</h2>
+                    <h2 class="rsvp-heading" id="rsvpHeading" data-i18n="rsvpHeading">Send us a message</h2>
                     <img class="rsvp-ornament" src="ornament.png" alt="">
                     <form class="rsvp-form" id="rsvpForm">
                         <div class="rsvp-field rsvp-name-field">
@@ -1454,23 +1341,23 @@ body{
                             </div>
                         </div>
                         <div class="rsvp-field rsvp-date-field">
-                            <label for="joiningDate" data-i18n="joiningDateLabel">Date of joining:</label>
-                            <input class="rsvp-input" id="joiningDate" name="joiningDate" type="date" required>
+                            <label for="joiningDate" data-i18n="joiningDateLabel">When will you be joining us?</label>
+                            <select class="rsvp-input" id="joiningDate" name="joiningDate" required>
+                                <option value="" disabled selected data-i18n="selectJoinDate">Select a date</option>
+                                <option value="joinDateFri" data-i18n="joinDateFri">Friday, 19 Feb (Mehendi)</option>
+                                <option value="joinDateSat" data-i18n="joinDateSat">Saturday, 20 Feb (Haldi)</option>
+                                <option value="joinDateSun" data-i18n="joinDateSun">Sunday, 21 Feb (Wedding)</option>
+                            </select>
                         </div>
                         <button class="rsvp-submit" type="submit" data-i18n="rsvpSubmit">Send on WhatsApp</button>
                         <p class="rsvp-note" data-i18n="rsvpNote">WhatsApp will open with your RSVP ready to send.</p>
                     </form>
                 </section>
                 <footer class="invitation-closing">
-                    <p class="closing-hashtag">#NOkJhok</p>
+                    <p class="closing-hashtag">#OnkarChiNikita</p>
                     <p class="closing-quote" data-i18n="closingQuote">Some playful banter, endless laughter, and a lifetime of togetherness. ✨💛</p>
                     <img class="closing-ornament" src="ornament.png" alt="">
                     <div class="closing-couple-seal"><img src="wedding_couple.png" alt="Nikita and Onkar in their wedding attire" data-i18n-alt="closingCoupleAlt"></div>
-                    <div class="closing-names">
-                        <p>Nikita Prasad</p>
-                        <p class="closing-with" data-i18n="with">with</p>
-                        <p>Onkar Chafekar</p>
-                    </div>
                     <p class="closing-credit" data-i18n="closingCredit">Crafted with love by the bride's elder sister, celebrating a beautiful new beginning. 🌸</p>
                 </footer>
             </section>
@@ -1481,7 +1368,6 @@ body{
 
 <script>
 
-const lamp = document.getElementById("lamp");
 const scene = document.getElementById("scene");
 const weddingPage = document.getElementById("weddingPage");
 const datePage = document.getElementById("datePage");
@@ -1489,12 +1375,14 @@ const dateBack = document.getElementById("dateBack");
 const languageControl = document.getElementById("languageControl");
 const pauseControl = document.getElementById("pauseControl");
 const backgroundMusic = document.getElementById("backgroundMusic");
+const bell = new Audio("temple-bell.mp3");
+let activeAudio = bell;
 const weddingLead = document.getElementById("weddingLead");
 const scrollPrompt = document.getElementById("scrollPrompt");
 const invitationContinuation = document.querySelector(".invitation-continuation");
 const celebrations = document.querySelector(".celebrations");
 const rsvpForm = document.getElementById("rsvpForm");
-const countdownTarget = new Date(2027, 1, 19, 10, 30, 0).getTime();
+const countdownTarget = new Date(2027, 1, 19, 14, 0, 0).getTime();
 const countdownValues = {
     days:document.getElementById("countdownDays"),
     hours:document.getElementById("countdownHours"),
@@ -1505,7 +1393,6 @@ const pageTranslations = {
     en:{
         pageTitle:"Temple Invitation",
         openingInvite:"You're invited",
-        openingLampPrompt:"Tap the lamp to light it",
         switchToHindi:"Switch to Hindi",
         switchToEnglish:"Switch to English",
         pauseMusic:"Pause music",
@@ -1526,34 +1413,42 @@ const pageTranslations = {
         yearLabel:"YEAR",
         invitationDetails:"Wedding invitation details",
         ganeshaAlt:"Ganesha",
-        invitationCopy:"Together with our families,\nwe invite you to our wedding",
+        invitationCopy:"We graciously invite you to honour us with your presence and blessings in the auspicious occasion of the wedding ceremony of",
+        brideName:"Nikita",
+        brideParents:"(D/o Smt. Manju Prasad & Shree Narendra Prasad)",
+        invitationTo:"to",
+        groomName:"Onkar",
+        groomParents:"(S/o Smt. Rima Chafekar and Shree Rajendra Chafekar)",
         with:"with",
-        invitationDate:"Sunday, 21 February 2027",
         celebrationsLabel:"Wedding celebrations",
         celebrationsHeading:"The Celebrations",
         haldiAlt:"Haldi ceremony flowers and turmeric",
-        haldiDate:"FRI, 19 FEB",
-        haldiTime:"10:30 am",
+        haldiDate:"SATURDAY, 20 FEB",
+        haldiTime:"12:00 PM",
         haldiName:"Haldi",
         mehendiAlt:"Mehendi ceremony floral swing",
-        mehendiDate:"FRI, 19 FEB",
-        mehendiTime:"5:00 pm",
+        mehendiDate:"FRIDAY, 19 FEB",
+        mehendiTime:"2:00 PM",
         mehendiName:"Mehendi",
+        onwards:"onwards",
         engagementAlt:"Floral engagement ceremony stage",
+        engagementTime:"9:00 AM",
         engagementName:"Engagement",
         weddingAlt:"Traditional wedding mandap",
-        weddingDate:"SUN, 21 FEB",
+        weddingDate:"SUNDAY, 21 FEB",
+        weddingTime:"12:27 PM",
         weddingName:"Wedding",
         receptionAlt:"Floral reception stage",
+        receptionTime:"2:00 PM",
         receptionName:"Reception",
         celebrationExtras:"Countdown and dress code",
-        countdownHeading:"The celebration begins",
-        countdownLabel:"Countdown to the Haldi ceremony",
+        countdownHeading:"Counting down to Mehendi",
+        countdownLabel:"Countdown to the Mehendi ceremony",
         days:"Days",
         hours:"Hours",
         minutes:"Minutes",
         seconds:"Seconds",
-        countdownNote:"until the Haldi, on Friday, 19 February",
+        countdownNote:"until the Mehendi, on Friday, 19 February at 2:00 PM",
         dressCodeHeading:"Dress code",
         dressCodeCopy:"A colour for each function,\nif you'd like a hint.",
         guestDressAlt:"Wedding guests wearing colorful traditional Indian outfits",
@@ -1563,9 +1458,9 @@ const pageTranslations = {
         mehendiDress:"Greens and soft pinks.",
         engagementDress:"Jewel tones and sparkle.",
         weddingDress:"Traditional Indian, in any colour you love.",
-        receptionDress:"Evening wear, sherwanis, suits, sarees and gowns.",
+        receptionDress:"Formal wear, sherwanis, suits, sarees and gowns.",
         rsvpLabel:"RSVP",
-        rsvpHeading:"Will you join us?",
+        rsvpHeading:"Send us a message",
         guestNameLabel:"Your name",
         guestNamePlaceholder:"e.g. Shreya Sharma",
         adultCountLabel:"Adults:",
@@ -1574,7 +1469,11 @@ const pageTranslations = {
         kidCountLabel:"Kids:",
         decreaseKids:"Decrease number of kids",
         increaseKids:"Increase number of kids",
-        joiningDateLabel:"Date of joining:",
+        joiningDateLabel:"When will you be joining us?",
+        selectJoinDate:"Select a date",
+        joinDateFri:"Friday, 19 Feb (Mehendi)",
+        joinDateSat:"Saturday, 20 Feb (Haldi)",
+        joinDateSun:"Sunday, 21 Feb (Wedding)",
         rsvpSubmit:"Send on WhatsApp",
         rsvpNote:"WhatsApp will open with your RSVP ready to send.",
         closingQuote:"Some playful banter, endless laughter, and a lifetime of togetherness. ✨💛",
@@ -1584,7 +1483,6 @@ const pageTranslations = {
     hi:{
         pageTitle:"विवाह निमंत्रण",
         openingInvite:"आप सादर आमंत्रित हैं",
-        openingLampPrompt:"दीपक जलाने के लिए उसे छुएँ",
         switchToHindi:"हिंदी में बदलें",
         switchToEnglish:"अंग्रेज़ी में बदलें",
         pauseMusic:"संगीत रोकें",
@@ -1605,34 +1503,42 @@ const pageTranslations = {
         yearLabel:"वर्ष",
         invitationDetails:"विवाह निमंत्रण विवरण",
         ganeshaAlt:"भगवान गणेश",
-        invitationCopy:"सपरिवार,\nआपको हमारे विवाह समारोह में आमंत्रित करते हैं।",
+        invitationCopy:"हम आपको विवाह के शुभ अवसर पर अपनी उपस्थिति और आशीर्वाद से हमें अनुगृहीत करने के लिए सादर आमंत्रित करते हैं।",
+        brideName:"निकिता",
+        brideParents:"(सुपुत्री श्रीमती मंजू प्रसाद एवं श्री नरेंद्र प्रसाद)",
+        invitationTo:"संग",
+        groomName:"ओंकार",
+        groomParents:"(सुपुत्र श्रीमती रीमा चाफेकर एवं श्री राजेंद्र चाफेकर)",
         with:"के साथ",
-        invitationDate:"रविवार, 21 फ़रवरी 2027",
         celebrationsLabel:"विवाह समारोह",
         celebrationsHeading:"शुभ समारोह",
         haldiAlt:"हल्दी समारोह के फूल और हल्दी",
-        haldiDate:"शुक्रवार, 19 फ़रवरी",
-        haldiTime:"10:30 पूर्वाह्न",
+        haldiDate:"शनिवार, 20 फ़रवरी",
+        haldiTime:"दोपहर 12:00 बजे",
         haldiName:"हल्दी",
         mehendiAlt:"मेहंदी समारोह का फूलों से सजा झूला",
         mehendiDate:"शुक्रवार, 19 फ़रवरी",
-        mehendiTime:"शाम 5:00 बजे",
+        mehendiTime:"दोपहर 2:00 बजे",
         mehendiName:"मेहंदी",
+        onwards:"से",
         engagementAlt:"फूलों से सजा सगाई समारोह का मंच",
+        engagementTime:"सुबह 9:00 बजे",
         engagementName:"सगाई",
         weddingAlt:"पारंपरिक विवाह मंडप",
         weddingDate:"रविवार, 21 फ़रवरी",
+        weddingTime:"दोपहर 12:27 बजे",
         weddingName:"विवाह",
         receptionAlt:"फूलों से सजा स्वागत समारोह का मंच",
+        receptionTime:"दोपहर 2:00 बजे",
         receptionName:"स्वागत समारोह",
         celebrationExtras:"उलटी गिनती और वेशभूषा",
-        countdownHeading:"समारोह शुरू होने में",
-        countdownLabel:"हल्दी समारोह तक की उलटी गिनती",
+        countdownHeading:"मेहंदी की उलटी गिनती",
+        countdownLabel:"मेहंदी समारोह तक की उलटी गिनती",
         days:"दिन",
         hours:"घंटे",
         minutes:"मिनट",
         seconds:"सेकंड",
-        countdownNote:"हल्दी समारोह तक, शुक्रवार 19 फ़रवरी",
+        countdownNote:"मेहंदी समारोह तक, शुक्रवार 19 फ़रवरी दोपहर 2:00 बजे",
         dressCodeHeading:"वेशभूषा",
         dressCodeCopy:"हर समारोह के लिए एक रंग,\nअगर आप चाहें तो संकेत देखें।",
         guestDressAlt:"रंगीन पारंपरिक भारतीय परिधान पहने विवाह के मेहमान",
@@ -1642,9 +1548,9 @@ const pageTranslations = {
         mehendiDress:"हरे और हल्के गुलाबी रंग।",
         engagementDress:"गहरे रत्नों जैसे रंग और चमक।",
         weddingDress:"पारंपरिक भारतीय परिधान, अपने पसंदीदा रंग में।",
-        receptionDress:"शाम के परिधान: शेरवानी, सूट, साड़ी या गाउन।",
+        receptionDress:"औपचारिक परिधान: शेरवानी, सूट, साड़ी या गाउन।",
         rsvpLabel:"जवाब दें",
-        rsvpHeading:"क्या आप शामिल होंगे?",
+        rsvpHeading:"हमें संदेश भेजें",
         guestNameLabel:"आपका नाम",
         guestNamePlaceholder:"जैसे, श्रेया शर्मा",
         adultCountLabel:"वयस्कों की संख्या:",
@@ -1653,7 +1559,11 @@ const pageTranslations = {
         kidCountLabel:"बच्चों की संख्या:",
         decreaseKids:"बच्चों की संख्या घटाएँ",
         increaseKids:"बच्चों की संख्या बढ़ाएँ",
-        joiningDateLabel:"शामिल होने की तारीख:",
+        joiningDateLabel:"आप हमारे साथ कब शामिल होंगे?",
+        selectJoinDate:"तारीख चुनें",
+        joinDateFri:"शुक्रवार, 19 फ़रवरी (मेहंदी)",
+        joinDateSat:"शनिवार, 20 फ़रवरी (हल्दी)",
+        joinDateSun:"रविवार, 21 फ़रवरी (विवाह)",
         rsvpSubmit:"WhatsApp पर भेजें",
         rsvpNote:"आपका जवाब WhatsApp में तैयार होगा। भेजने से पहले उसे जाँचकर भेजें।",
         closingQuote:"थोड़ी हँसी-मज़ाक, ढेर सारी मुस्कानें और जीवन भर का साथ। ✨💛",
@@ -1693,7 +1603,7 @@ rsvpForm.addEventListener("submit", event => {
         `${translations.guestNameLabel}: ${formData.get("guestName")}`,
         `${translations.adultCountLabel} ${formData.get("adultCount")}`,
         `${translations.kidCountLabel} ${formData.get("kidCount")}`,
-        `${translations.joiningDateLabel} ${formData.get("joiningDate")}`
+        `${translations.joiningDateLabel} ${translations[formData.get("joiningDate")] || ""}`
     ].join("\n");
     const whatsappUrl = `https://wa.me/916002149041?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
@@ -1704,6 +1614,16 @@ backgroundMusic.volume = 0.35;
 function updateMusicControl(isPlaying){
     pauseControl.textContent = isPlaying ? "Ⅱ" : "▶";
     pauseControl.setAttribute("aria-label", isPlaying ? pageTranslations[currentLanguage].pauseMusic : pageTranslations[currentLanguage].playMusic);
+}
+
+function playAudio(audio){
+    audio.play().catch(error => {
+        if(error.name === "AbortError") return;
+        if(audio === activeAudio && audio.paused) updateMusicControl(false);
+        if(error.name !== "NotAllowedError"){
+            console.error("Unable to play invitation audio:", error);
+        }
+    });
 }
 
 function setLanguage(language){
@@ -1728,53 +1648,50 @@ function setLanguage(language){
     datePage.classList.toggle("hindi-mode", language === "hi");
     languageControl.textContent = language === "en" ? "हि" : "EN";
     languageControl.setAttribute("aria-label", language === "en" ? translations.switchToHindi : translations.switchToEnglish);
-    updateMusicControl(!backgroundMusic.paused);
+    updateMusicControl(!activeAudio.paused);
 }
 
-backgroundMusic.addEventListener("play", () => updateMusicControl(true));
-backgroundMusic.addEventListener("pause", () => updateMusicControl(false));
-backgroundMusic.addEventListener("error", () => updateMusicControl(false));
+[bell, backgroundMusic].forEach(audio => {
+    audio.addEventListener("play", () => updateMusicControl(true));
+    audio.addEventListener("pause", () => updateMusicControl(false));
+    audio.addEventListener("error", () => updateMusicControl(false));
+});
+
+bell.addEventListener("ended", () => {
+    activeAudio = backgroundMusic;
+    playAudio(activeAudio);
+});
 
 function fitScene(){
     const scale = Math.min(1, window.innerWidth / 430, window.innerHeight / 744);
     scene.style.setProperty("--scene-scale", scale);
+    scene.style.transform = `scale(${scale})`;
+
+    const sceneRect = scene.getBoundingClientRect();
+    const verticalOffset = (window.innerHeight - sceneRect.height) / 2 - sceneRect.top;
+    scene.style.transform = `translateY(${verticalOffset}px) scale(${scale})`;
 }
 
 fitScene();
 window.addEventListener("resize", fitScene);
 
-let isLit = false;
-
-lamp.addEventListener("click", () => {
-
-    if(isLit) return;
-
-    scene.classList.add("lit");
-
-    isLit = true;
-
-    // Optional temple bell sound
-
-    const bell = new Audio("temple-bell.mp3");
-    bell.play();
-    backgroundMusic.play().catch(() => updateMusicControl(false));
-
-    window.setTimeout(() => {
-        weddingPage.setAttribute("aria-hidden", "false");
-        scene.classList.add("show-invitation");
-    }, 3000);
-
-});
+scene.classList.add("lit");
+updateMusicControl(false);
+playAudio(activeAudio);
+window.setTimeout(() => {
+    weddingPage.setAttribute("aria-hidden", "false");
+    scene.classList.add("show-invitation");
+}, 6000);
 
 languageControl.addEventListener("click", () => {
     setLanguage(currentLanguage === "en" ? "hi" : "en");
 });
 
 pauseControl.addEventListener("click", () => {
-    if(backgroundMusic.paused){
-        backgroundMusic.play().catch(() => updateMusicControl(false));
+    if(activeAudio.paused){
+        playAudio(activeAudio);
     }else{
-        backgroundMusic.pause();
+        activeAudio.pause();
     }
 });
 
@@ -1796,10 +1713,11 @@ dateBack.addEventListener("click", showWeddingPage);
 
 scene.addEventListener("wheel", (event) => {
     if(event.deltaY > 35) showDatePage();
-    if(event.deltaY < -35 && scene.classList.contains("show-date")) showWeddingPage();
+    if(event.deltaY < -35 && scene.classList.contains("show-date") && datePage.scrollTop <= 0) showWeddingPage();
 }, {passive:true});
 
 let touchStartY = null;
+let touchStartedAtDateTop = false;
 
 scene.addEventListener("touchstart", (event) => {
     if(event.target.closest(".scratch-card")){
@@ -1807,13 +1725,18 @@ scene.addEventListener("touchstart", (event) => {
         return;
     }
     touchStartY = event.changedTouches[0].clientY;
+    touchStartedAtDateTop = datePage.scrollTop <= 0;
 }, {passive:true});
 
 scene.addEventListener("touchend", (event) => {
     if(touchStartY === null) return;
     const touchDelta = touchStartY - event.changedTouches[0].clientY;
     if(touchDelta > 55) showDatePage();
-    if(touchDelta < -55 && scene.classList.contains("show-date")) showWeddingPage();
+    if(touchDelta < -55 && scene.classList.contains("show-date") && touchStartedAtDateTop && datePage.scrollTop <= 0) showWeddingPage();
+    touchStartY = null;
+}, {passive:true});
+
+scene.addEventListener("touchcancel", () => {
     touchStartY = null;
 }, {passive:true});
 
