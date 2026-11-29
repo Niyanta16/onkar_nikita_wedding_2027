@@ -47,6 +47,21 @@ body{
     font-style:italic;
 }
 
+.opening-tap-prompt{
+    position:absolute;
+    bottom:1%;
+    left:0;
+    z-index:40;
+    width:100%;
+    color:#f6cd71;
+    font-family:"Palatino Linotype",Georgia,serif;
+    font-size:24px;
+    font-style:italic;
+    text-align:center;
+    text-shadow:0 2px 10px rgba(20,18,30,.85), 0 0 18px rgba(246,205,113,.55);
+    pointer-events:none;
+}
+
 /* MAIN IMAGE */
 
 .bg{
@@ -1168,6 +1183,7 @@ body{
 
     <img src="temple.png" class="bg">
     <p class="opening-invite" data-i18n="openingInvite">You're invited</p>
+    <p class="opening-tap-prompt" data-i18n="openingTapPrompt">Tap to reveal</p>
 
     <div class="temple-light"></div>
     <div class="floor-light"></div>
@@ -1393,7 +1409,7 @@ const pageTranslations = {
     en:{
         pageTitle:"Temple Invitation",
         openingInvite:"You're invited",
-        switchToHindi:"Switch to Hindi",
+        openingTapPrompt:"Tap to reveal",
         switchToEnglish:"Switch to English",
         pauseMusic:"Pause music",
         playMusic:"Play music",
@@ -1483,6 +1499,7 @@ const pageTranslations = {
     hi:{
         pageTitle:"विवाह निमंत्रण",
         openingInvite:"आप सादर आमंत्रित हैं",
+        openingTapPrompt:"देखने के लिए टैप करें",
         switchToHindi:"हिंदी में बदलें",
         switchToEnglish:"अंग्रेज़ी में बदलें",
         pauseMusic:"संगीत रोकें",
@@ -1678,21 +1695,27 @@ window.addEventListener("resize", fitScene);
 scene.classList.add("lit");
 updateMusicControl(false);
 playAudio(activeAudio);
-window.setTimeout(() => {
+
+// Tap anywhere on the opening page: start the music and reveal the invitation
+let userPaused = false;
+let invitationRevealed = false;
+
+function revealInvitation(){
+    if(invitationRevealed) return;
+    invitationRevealed = true;
     weddingPage.setAttribute("aria-hidden", "false");
     scene.classList.add("show-invitation");
-}, 6000);
-
-// If the browser blocked autoplay, start the audio at the first possible moment
-let userPaused = false;
-function startAudioOnFirstGesture(event){
-    const onPauseControl = event.target instanceof Element && event.target.closest("#pauseControl");
-    if(!onPauseControl && !userPaused && activeAudio.paused) playAudio(activeAudio);
-    ["pointerdown", "touchstart", "keydown", "wheel"].forEach(type =>
-        window.removeEventListener(type, startAudioOnFirstGesture));
 }
-["pointerdown", "touchstart", "keydown", "wheel"].forEach(type =>
-    window.addEventListener(type, startAudioOnFirstGesture, {passive:true}));
+
+function handleOpeningTap(event){
+    if(event.target instanceof Element && event.target.closest("#pauseControl")) return;
+    if(!userPaused && activeAudio.paused) playAudio(activeAudio);
+    window.setTimeout(revealInvitation, 3000);
+    ["pointerdown", "touchstart", "keydown"].forEach(type =>
+        window.removeEventListener(type, handleOpeningTap));
+}
+["pointerdown", "touchstart", "keydown"].forEach(type =>
+    window.addEventListener(type, handleOpeningTap, {passive:true}));
 
 languageControl.addEventListener("click", () => {
     setLanguage(currentLanguage === "en" ? "hi" : "en");
