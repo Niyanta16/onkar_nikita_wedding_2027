@@ -1273,7 +1273,7 @@ body{
             </ol>
             <section class="celebration-extras" aria-label="Countdown and dress code" data-i18n-aria="celebrationExtras">
                 <div class="haldi-countdown">
-                    <h2 class="countdown-title" data-i18n="countdownHeading">Counting down to Mehendi</h2>
+                    <h2 class="countdown-title" data-i18n="countdownHeading">Count down until Mehendi</h2>
                     <img class="countdown-ornament" src="ornament.png" alt="">
                     <div class="countdown-grid" aria-label="Countdown to the Mehendi ceremony" data-i18n-aria="countdownLabel">
                         <div class="countdown-unit"><span class="countdown-value" id="countdownDays">0</span><span class="countdown-label" data-i18n="days">Days</span></div>
@@ -1442,7 +1442,7 @@ const pageTranslations = {
         receptionTime:"2:00 PM",
         receptionName:"Reception",
         celebrationExtras:"Countdown and dress code",
-        countdownHeading:"Counting down to Mehendi",
+        countdownHeading:"Count down until Mehendi",
         countdownLabel:"Countdown to the Mehendi ceremony",
         days:"Days",
         hours:"Hours",
@@ -1683,14 +1683,27 @@ window.setTimeout(() => {
     scene.classList.add("show-invitation");
 }, 6000);
 
+// If the browser blocked autoplay, start the audio at the first possible moment
+let userPaused = false;
+function startAudioOnFirstGesture(event){
+    const onPauseControl = event.target instanceof Element && event.target.closest("#pauseControl");
+    if(!onPauseControl && !userPaused && activeAudio.paused) playAudio(activeAudio);
+    ["pointerdown", "touchstart", "keydown", "wheel"].forEach(type =>
+        window.removeEventListener(type, startAudioOnFirstGesture));
+}
+["pointerdown", "touchstart", "keydown", "wheel"].forEach(type =>
+    window.addEventListener(type, startAudioOnFirstGesture, {passive:true}));
+
 languageControl.addEventListener("click", () => {
     setLanguage(currentLanguage === "en" ? "hi" : "en");
 });
 
 pauseControl.addEventListener("click", () => {
     if(activeAudio.paused){
+        userPaused = false;
         playAudio(activeAudio);
     }else{
+        userPaused = true;
         activeAudio.pause();
     }
 });
