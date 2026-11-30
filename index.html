@@ -758,7 +758,8 @@ body{
 }
 
 .countdown-title,
-.dress-code-title{
+.dress-code-title,
+.venue-title{
     color:#82643c;
     font-family:"Edwardian Script ITC",cursive;
     font-size:40px;
@@ -768,7 +769,8 @@ body{
 }
 
 .countdown-ornament,
-.dress-code-ornament{
+.dress-code-ornament,
+.venue-ornament{
     position:relative;
     display:block;
     width:min(224px,70%);
@@ -776,6 +778,42 @@ body{
     margin:10px auto 0;
     object-fit:cover;
     object-position:center 48%;
+}
+
+.venue-section{
+    margin-top:56px;
+    text-align:center;
+}
+
+.venue-name{
+    margin-top:18px;
+    color:#382f28;
+    font-family:"Palatino Linotype",Georgia,serif;
+    font-size:19px;
+}
+
+.venue-address{
+    margin:6px auto 0;
+    max-width:300px;
+    color:#786c5d;
+    font-family:"Palatino Linotype",Georgia,serif;
+    font-size:14px;
+    line-height:1.6;
+    white-space:pre-line;
+}
+
+.venue-map-link{
+    display:inline-block;
+    margin-top:18px;
+    padding:14px 26px;
+    border-radius:999px;
+    color:#fff9ed;
+    background:#684b20;
+    box-shadow:0 5px 12px rgba(69,48,18,.2);
+    font:13px "Palatino Linotype",Georgia,serif;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    text-decoration:none;
 }
 
 .countdown-grid{
@@ -1160,7 +1198,7 @@ body{
     .celebration-art{height:142px}
     .celebration-time{font-size:23px}
     .celebration-details h3{font-size:17px}
-    .countdown-title,.dress-code-title{font-size:36px}
+    .countdown-title,.dress-code-title,.venue-title{font-size:36px}
     .countdown-value{font-size:29px}
     .countdown-note{font-size:14px}
     .dress-code{margin-top:56px}
@@ -1287,6 +1325,15 @@ body{
                     </div>
                 </li>
             </ol>
+            <section class="venue-section" aria-label="Venue" data-i18n-aria="venueLabel">
+                <h2 class="venue-title" data-i18n="venueHeading">The Venue</h2>
+                <img class="venue-ornament" src="ornament.png" alt="">
+                <p class="venue-name" data-i18n="venueName">The Fine Arts Society</p>
+                <p class="venue-address" data-i18n="venueAddress">Fine Arts Cultural Centre
+Fine Arts Chowk, R.C. Marg
+Chembur, Mumbai 400071</p>
+                <a class="venue-map-link" href="https://maps.app.goo.gl/y8fUSW65zUFSaQTz9" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📍 </span><span data-i18n="venueMapLink">Open in Google Maps</span></a>
+            </section>
             <section class="celebration-extras" aria-label="Countdown and dress code" data-i18n-aria="celebrationExtras">
                 <div class="haldi-countdown">
                     <h2 class="countdown-title" data-i18n="countdownHeading">Count down until Mehendi</h2>
@@ -1457,6 +1504,11 @@ const pageTranslations = {
         receptionAlt:"Floral reception stage",
         receptionTime:"2:00 PM",
         receptionName:"Reception",
+        venueLabel:"Venue",
+        venueHeading:"The Venue",
+        venueName:"The Fine Arts Society",
+        venueAddress:"Fine Arts Cultural Centre\nFine Arts Chowk, R.C. Marg\nChembur, Mumbai 400071",
+        venueMapLink:"Open in Google Maps",
         celebrationExtras:"Countdown and dress code",
         countdownHeading:"Count down until Mehendi",
         countdownLabel:"Countdown to the Mehendi ceremony",
@@ -1548,6 +1600,11 @@ const pageTranslations = {
         receptionAlt:"फूलों से सजा स्वागत समारोह का मंच",
         receptionTime:"दोपहर 2:00 बजे",
         receptionName:"स्वागत समारोह",
+        venueLabel:"विवाह स्थल",
+        venueHeading:"विवाह स्थल",
+        venueName:"द फाइन आर्ट्स सोसाइटी",
+        venueAddress:"फाइन आर्ट्स कल्चरल सेंटर\nफाइन आर्ट्स चौक, आर.सी. मार्ग\nचेंबूर, मुंबई 400071",
+        venueMapLink:"Google Maps में देखें",
         celebrationExtras:"उलटी गिनती और वेशभूषा",
         countdownHeading:"मेहंदी की उलटी गिनती",
         countdownLabel:"मेहंदी समारोह तक की उलटी गिनती",
