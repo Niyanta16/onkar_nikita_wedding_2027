@@ -1224,7 +1224,10 @@ body{
 
     <section class="wedding-page" id="weddingPage" aria-label="Wedding invitation" aria-hidden="true" data-i18n-aria="weddingInvitation">
         <img class="wedding-photo" src="wedding-page.png" alt="A couple standing together at a temple pond at sunset" data-i18n-alt="weddingPhotoAlt">
-        <audio id="backgroundMusic" src="wedding-music.mp4" preload="auto" loop></audio>
+        <audio id="backgroundMusic" preload="auto" loop playsinline>
+            <source src="wedding-music.m4a" type="audio/mp4">
+            <source src="wedding-music.mp4" type="audio/mp4">
+        </audio>
         <header class="wedding-heading">
             <p class="wedding-lead" id="weddingLead" data-i18n="weddingLead">Welcome to the wedding of</p>
             <h1 class="wedding-names">Nikita &amp; Onkar</h1>
@@ -1673,7 +1676,7 @@ rsvpForm.addEventListener("submit", event => {
         `${translations.kidCountLabel} ${formData.get("kidCount")}`,
         `${translations.joiningDateLabel} ${translations[formData.get("joiningDate")] || ""}`
     ].join("\n");
-    const whatsappUrl = `https://wa.me/916002149041?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/919957330339?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
 
@@ -1754,10 +1757,10 @@ function handleOpeningTap(event){
     bellStarted = true;
     playAudio(bell);
     window.setTimeout(revealInvitation, 3000);
-    ["pointerdown", "keydown"].forEach(type =>
+    ["click", "keydown"].forEach(type =>
         window.removeEventListener(type, handleOpeningTap));
 }
-["pointerdown", "keydown"].forEach(type =>
+["click", "keydown"].forEach(type =>
     window.addEventListener(type, handleOpeningTap, {passive:true}));
 
 languageControl.addEventListener("click", () => {
