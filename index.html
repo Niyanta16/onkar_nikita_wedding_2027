@@ -348,8 +348,7 @@ body{
 }
 
 .date-back{
-    position:sticky;
-    top:0;
+    position:relative;
     z-index:10;
     display:block;
     width:38px;
@@ -366,7 +365,7 @@ body{
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding-bottom:8px;
+    padding-bottom:16px;
 }
 
 .date-heading{
@@ -477,16 +476,11 @@ body{
     display:none;
     position:relative;
     width:88%;
-    height:558px;
     min-height:558px;
     margin:0 auto 28px;
-    scroll-margin-top:40px;
     padding:92px 20px 32px;
-    overflow:hidden;
     color:#765a31;
     text-align:center;
-    background:#b99345;
-    clip-path:path("M 189 2 C 195 14 198 22 198 34 C 218 35 230 51 230 70 C 250 72 265 87 268 108 C 289 110 304 126 307 148 C 330 151 346 169 348 191 C 366 195 378 211 378 232 L 378 558 L 0 558 L 0 232 C 0 211 12 195 30 191 C 32 169 48 151 71 148 C 74 126 89 110 110 108 C 113 87 128 72 148 70 C 148 51 160 35 180 34 C 180 22 183 14 189 2 Z");
 }
 
 .date-page.all-dates-revealed .invitation-continuation{
@@ -499,15 +493,11 @@ body{
     to{opacity:1;transform:translateY(0)}
 }
 
-.invitation-continuation::before{
-    content:"";
+.invitation-frame{
     position:absolute;
     inset:0;
-    z-index:0;
-    background:linear-gradient(180deg,#faf5e9,#f2e9d7);
-    clip-path:path("M 189 2 C 195 14 198 22 198 34 C 218 35 230 51 230 70 C 250 72 265 87 268 108 C 289 110 304 126 307 148 C 330 151 346 169 348 191 C 366 195 378 211 378 232 L 378 558 L 0 558 L 0 232 C 0 211 12 195 30 191 C 32 169 48 151 71 148 C 74 126 89 110 110 108 C 113 87 128 72 148 70 C 148 51 160 35 180 34 C 180 22 183 14 189 2 Z");
-    transform:scale(.985);
-    filter:drop-shadow(0 0 1px rgba(185,147,69,.8));
+    width:100%;
+    height:100%;
     pointer-events:none;
 }
 
@@ -1265,6 +1255,10 @@ body{
             </div>
         </div>
         <section class="invitation-continuation" aria-label="Wedding invitation details" aria-hidden="true" data-i18n-aria="invitationDetails">
+            <svg class="invitation-frame" viewBox="-2 -2 382 562" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="invitationFrameFill" x2="0" y2="1"><stop stop-color="#faf5e9"></stop><stop offset="1" stop-color="#f2e9d7"></stop></linearGradient></defs>
+                <path d="M 189 2 C 195 14 198 22 198 34 C 218 35 230 51 230 70 C 250 72 265 87 268 108 C 289 110 304 126 307 148 C 330 151 346 169 348 191 C 366 195 378 211 378 232 L 378 558 L 0 558 L 0 232 C 0 211 12 195 30 191 C 32 169 48 151 71 148 C 74 126 89 110 110 108 C 113 87 128 72 148 70 C 148 51 160 35 180 34 C 180 22 183 14 189 2 Z" fill="url(#invitationFrameFill)" stroke="#b99345" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+            </svg>
             <div class="invitation-seal"><img src="ganesha.png" alt="Ganesha" data-i18n-alt="ganeshaAlt"></div>
             <p class="invitation-prayer">॥ श्री गणेशाय नमः ॥</p>
             <img class="invitation-ornament" src="ornament.png" alt="">
@@ -1439,7 +1433,7 @@ const languageControl = document.getElementById("languageControl");
 const pauseControl = document.getElementById("pauseControl");
 const backgroundMusic = document.getElementById("backgroundMusic");
 const bell = new Audio("temple-bell.mp3");
-let activeAudio = bell;
+let bellStarted = false;
 const weddingLead = document.getElementById("weddingLead");
 const scrollPrompt = document.getElementById("scrollPrompt");
 const invitationContinuation = document.querySelector(".invitation-continuation");
@@ -1693,10 +1687,8 @@ function updateMusicControl(isPlaying){
 function playAudio(audio){
     audio.play().catch(error => {
         if(error.name === "AbortError") return;
-        if(audio === activeAudio && audio.paused) updateMusicControl(false);
-        if(error.name !== "NotAllowedError"){
-            console.error("Unable to play invitation audio:", error);
-        }
+        if(audio === backgroundMusic && audio.paused) updateMusicControl(false);
+        console.error("Unable to play invitation audio:", error);
     });
 }
 
@@ -1722,19 +1714,12 @@ function setLanguage(language){
     datePage.classList.toggle("hindi-mode", language === "hi");
     languageControl.textContent = language === "en" ? "हि" : "EN";
     languageControl.setAttribute("aria-label", language === "en" ? translations.switchToHindi : translations.switchToEnglish);
-    updateMusicControl(!activeAudio.paused);
+    updateMusicControl(!backgroundMusic.paused);
 }
 
-[bell, backgroundMusic].forEach(audio => {
-    audio.addEventListener("play", () => updateMusicControl(true));
-    audio.addEventListener("pause", () => updateMusicControl(false));
-    audio.addEventListener("error", () => updateMusicControl(false));
-});
-
-bell.addEventListener("ended", () => {
-    activeAudio = backgroundMusic;
-    playAudio(activeAudio);
-});
+backgroundMusic.addEventListener("play", () => updateMusicControl(true));
+backgroundMusic.addEventListener("pause", () => updateMusicControl(false));
+backgroundMusic.addEventListener("error", () => updateMusicControl(false));
 
 function fitScene(){
     const scale = Math.min(1, window.innerWidth / 430, window.innerHeight / 744);
@@ -1749,12 +1734,9 @@ function fitScene(){
 fitScene();
 window.addEventListener("resize", fitScene);
 
-scene.classList.add("lit");
 updateMusicControl(false);
-playAudio(activeAudio);
 
 // Tap anywhere on the opening page: start the music and reveal the invitation
-let userPaused = false;
 let invitationRevealed = false;
 
 function revealInvitation(){
@@ -1766,12 +1748,16 @@ function revealInvitation(){
 
 function handleOpeningTap(event){
     if(event.target instanceof Element && event.target.closest("#pauseControl")) return;
-    if(!userPaused && activeAudio.paused) playAudio(activeAudio);
+    if(event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
+    scene.classList.add("lit");
+    if(backgroundMusic.paused) playAudio(backgroundMusic);
+    bellStarted = true;
+    playAudio(bell);
     window.setTimeout(revealInvitation, 3000);
-    ["pointerdown", "touchstart", "keydown"].forEach(type =>
+    ["pointerdown", "keydown"].forEach(type =>
         window.removeEventListener(type, handleOpeningTap));
 }
-["pointerdown", "touchstart", "keydown"].forEach(type =>
+["pointerdown", "keydown"].forEach(type =>
     window.addEventListener(type, handleOpeningTap, {passive:true}));
 
 languageControl.addEventListener("click", () => {
@@ -1779,12 +1765,12 @@ languageControl.addEventListener("click", () => {
 });
 
 pauseControl.addEventListener("click", () => {
-    if(activeAudio.paused){
-        userPaused = false;
-        playAudio(activeAudio);
+    if(backgroundMusic.paused){
+        playAudio(backgroundMusic);
+        if(bellStarted && !bell.ended) playAudio(bell);
     }else{
-        userPaused = true;
-        activeAudio.pause();
+        backgroundMusic.pause();
+        bell.pause();
     }
 });
 
@@ -1880,7 +1866,7 @@ function initializeScratchCard(canvas){
             if(pixels[index] < 128) cleared++;
             sampled++;
         }
-        if(cleared / sampled > .38){
+        if(cleared / sampled > .05){
             isRevealed = true;
             canvas.classList.add("is-revealed");
             const scratchLayers = document.querySelectorAll(".scratch-layer");
@@ -1890,7 +1876,7 @@ function initializeScratchCard(canvas){
                 celebrations.setAttribute("aria-hidden", "false");
                 datePage.classList.add("all-dates-revealed");
                 datePage.scrollTo({
-                    top:invitationContinuation.offsetTop - 40,
+                    top:invitationContinuation.offsetTop - 12,
                     behavior:"auto"
                 });
             }
