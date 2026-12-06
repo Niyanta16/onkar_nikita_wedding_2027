@@ -1221,13 +1221,13 @@ body{
     <div class="side-lamp-flames inner-right" aria-hidden="true"><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span></div>
     <div class="side-lamp-flames outer-right" aria-hidden="true"><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span><span class="flame"></span></div>
     <button class="page-control pause-control" id="pauseControl" type="button" aria-label="Play music">▶</button>
+    <audio id="backgroundMusic" preload="auto" loop playsinline webkit-playsinline>
+        <source src="wedding-music.m4a" type='audio/mp4; codecs="mp4a.40.2"'>
+        <source src="wedding-music.mp4" type="audio/mp4">
+    </audio>
 
     <section class="wedding-page" id="weddingPage" aria-label="Wedding invitation" aria-hidden="true" data-i18n-aria="weddingInvitation">
         <img class="wedding-photo" src="wedding-page.png" alt="A couple standing together at a temple pond at sunset" data-i18n-alt="weddingPhotoAlt">
-        <audio id="backgroundMusic" preload="auto" loop playsinline>
-            <source src="wedding-music.m4a" type="audio/mp4">
-            <source src="wedding-music.mp4" type="audio/mp4">
-        </audio>
         <header class="wedding-heading">
             <p class="wedding-lead" id="weddingLead" data-i18n="weddingLead">Welcome to the wedding of</p>
             <h1 class="wedding-names">Nikita &amp; Onkar</h1>
@@ -1741,6 +1741,8 @@ updateMusicControl(false);
 
 // Tap anywhere on the opening page: start the music and reveal the invitation
 let invitationRevealed = false;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 function revealInvitation(){
     if(invitationRevealed) return;
@@ -1754,13 +1756,15 @@ function handleOpeningTap(event){
     if(event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
     scene.classList.add("lit");
     if(backgroundMusic.paused) playAudio(backgroundMusic);
-    bellStarted = true;
-    playAudio(bell);
+    if(!isIOS){
+        bellStarted = true;
+        playAudio(bell);
+    }
     window.setTimeout(revealInvitation, 3000);
-    ["click", "keydown"].forEach(type =>
+    ["touchend", "click", "keydown"].forEach(type =>
         window.removeEventListener(type, handleOpeningTap));
 }
-["click", "keydown"].forEach(type =>
+["touchend", "click", "keydown"].forEach(type =>
     window.addEventListener(type, handleOpeningTap, {passive:true}));
 
 languageControl.addEventListener("click", () => {
